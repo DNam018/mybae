@@ -1,0 +1,49 @@
+.charts {
+  padding: var(--spacing-2xl) 0;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.chart-card {
+  background-color: var(--card-bg);
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.chart-title {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-lg);
+}
+
+.chart-placeholder {
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(180deg, #fff1f4 0%, #fce9ee 100%);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.chart-placeholder::after {
+  content: 'Chart preview';
+  color: var(--text-medium);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .charts {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .chart-placeholder {
+    height: 260px;
+  }
+}

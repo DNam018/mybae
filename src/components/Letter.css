@@ -1,0 +1,147 @@
+.letter {
+  padding: var(--spacing-2xl) 0;
+}
+
+.letter-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.letter-envelope {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  animation: shake 2s infinite ease-in-out;
+}
+
+.letter-envelope:hover {
+  transform: scale(1.05);
+}
+
+.letter-placeholder {
+  width: 400px;
+  height: 250px;
+  background: linear-gradient(135deg, #fde9ef 0%, #fce4ea 100%);
+  border-radius: var(--border-radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  border: 2px solid rgba(196, 30, 58, 0.1);
+}
+
+.letter-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.letter-placeholder p {
+  color: var(--text-medium);
+  font-weight: 600;
+  text-align: center;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-2xl);
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: var(--shadow-soft);
+  animation: slideIn 0.3s ease-out;
+}
+
+.modal-close {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: var(--text-medium);
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.modal-close:hover {
+  background-color: rgba(196, 30, 58, 0.1);
+  color: var(--accent-primary);
+}
+
+.letter-content {
+  line-height: 1.8;
+  color: var(--text-medium);
+}
+
+.letter-content h3 {
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-lg);
+  font-size: 1.5rem;
+}
+
+.letter-content p {
+  margin-bottom: var(--spacing-lg);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .letter-container {
+    min-height: 250px;
+  }
+
+  .letter-image {
+    width: 150px;
+  }
+
+  .modal-content {
+    padding: var(--spacing-xl);
+    margin: var(--spacing-md);
+  }
+}
