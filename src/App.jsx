@@ -5,13 +5,14 @@ import { Gallery } from './components/Gallery';
 import { Charts } from './components/Charts';
 import { Letter } from './components/Letter';
 import './styles/global.css';
+import heartImg from '../memories/heart.png';
 
 function App() {
   return (
     <div className="app">
       <div className="heart-container">
         {Array.from({ length: 10 }).map((_, index) => (
-          <img src="../../images/heart.png" alt="Heart" key={index} className={`heart heart-${index + 1}`} />
+          <img src={heartImg} alt="Heart" key={index} className={`heart heart-${index + 1}`} />
         ))}
       </div>
       <Header />
